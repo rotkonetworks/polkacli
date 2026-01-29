@@ -17,10 +17,17 @@ enum Chain {
 }
 
 impl Chain {
-    fn default_rpc(&self) -> &'static str {
+    fn asset_hub_rpc(&self) -> &'static str {
         match self {
-            Chain::Polkadot => "wss://rpc.polkadot.io",
-            Chain::Kusama => "wss://kusama-rpc.polkadot.io",
+            Chain::Polkadot => "wss://polkadot-asset-hub-rpc.polkadot.io",
+            Chain::Kusama => "wss://kusama-asset-hub-rpc.polkadot.io",
+        }
+    }
+
+    fn people_rpc(&self) -> &'static str {
+        match self {
+            Chain::Polkadot => "wss://polkadot-people-rpc.polkadot.io",
+            Chain::Kusama => "wss://kusama-people-rpc.polkadot.io",
         }
     }
 
@@ -104,7 +111,7 @@ async fn main() -> Result<()> {
     let rpc = cli
         .rpc
         .as_deref()
-        .unwrap_or_else(|| cli.chain.default_rpc());
+        .unwrap_or_else(|| cli.chain.asset_hub_rpc());
 
     let client = OnlineClient::<PolkadotConfig>::from_url(rpc)
         .await

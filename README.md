@@ -24,9 +24,11 @@ polkacli batch-send -f payments.csv --seed "your seed phrase"
 
 ## chain selection
 
+all transactions go through asset hubs (not relay chains):
+
 ```bash
-polkacli -c kusama ...    # default, uses wss://kusama-rpc.polkadot.io
-polkacli -c polkadot ...  # uses wss://rpc.polkadot.io
+polkacli -c kusama ...    # default, uses wss://kusama-asset-hub-rpc.polkadot.io
+polkacli -c polkadot ...  # uses wss://polkadot-asset-hub-rpc.polkadot.io
 polkacli --rpc wss://custom-rpc.example.com ...  # custom rpc
 ```
 
