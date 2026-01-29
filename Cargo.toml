@@ -1,0 +1,16 @@
+[package]
+name = "polkacli"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+subxt = "0.38"
+subxt-signer = { version = "0.38", features = ["subxt", "sr25519"] }
+clap = { version = "4.5", features = ["derive", "env"] }
+tokio = { version = "1.40", features = ["full"] }
+anyhow = "1.0"
+hex = "0.4"
+dialoguer = "0.11"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+csv = "1.3"
